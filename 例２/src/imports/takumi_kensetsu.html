@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="匠建工務店｜注文住宅・リフォーム・リノベーション。地域に根ざした丁寧な家づくりをご提供します。">
+  <title>匠建工務店 | 注文住宅・リフォーム・リノベーション</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+
+  <style>
+  /* =============================================
+     CSS Variables
+  ============================================= */
+  :root {
+    --green:      #2c5f2e;
+    --green-d:    #1a3d1c;
+    --green-l:    #3a7d44;
+    --gold:       #b5873a;
+    --gold-d:     #8c6420;
+    --gold-l:     #f0c96a;
+    --bg:         #ffffff;
+    --bg-off:     #f7f5f0;
+    --bg-dark:    #111410;
+    --text:       #1e1e1e;
+    --text-mid:   #555;
+    --text-sub:   #888;
+    --border:     #e0dbd2;
+    --white:      #ffffff;
+
+    --ff-serif:   'Shippori Mincho', 'Noto Serif JP', serif;
+    --ff-sans:    'Noto Sans JP', 'DM Sans', sans-serif;
+    --ff-latin:   'DM Sans', sans-serif;
+
+    --shadow-sm:  0 2px 12px rgba(0,0,0,.07);
+    --shadow-md:  0 8px 32px rgba(0,0,0,.11);
+    --shadow-lg:  0 16px 56px rgba(0,0,0,.15);
+
+    --r-sm: 6px;
+    --r-md: 14px;
+    --r-lg: 24px;
+
+    --ease: cubic-bezier(.22,1,.36,1);
+    --dur:  .75s;
+    --max:  1160px;
+  }
+
+  /* =============================================
+     Reset & Base
+  ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: var(--ff-sans);
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .bg-off { background: var(--bg-off); }
+  .section { padding: 104px 0; }
+
+  /* =============================================
+     Scroll Animations
+  ============================================= */
+  .sa {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  .sa.sa-left  { transform: translateX(-48px); }
+  .sa.sa-right { transform: translateX(48px); }
+  .sa.sa-scale { transform: scale(.93) translateY(24px); }
+  .sa.visible  { opacity: 1; transform: none; }
+
+  .sa.d1 { transition-delay: .1s; }
+  .sa.d2 { transition-delay: .2s; }
+  .sa.d3 { transition-delay: .32s; }
+  .sa.d4 { transition-delay: .44s; }
+
+  /* =============================================
+     Section Header
+  ============================================= */
+  .sec-hd { text-align: center; margin-bottom: 68px; }
+  .sec-label {
+    font-family: var(--ff-latin);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .32em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .sec-label::before, .sec-label::after {
+    content: '';
+    display: block;
+    width: 28px; height: 1px;
+    background: var(--gold);
+  }
+  .sec-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+    color: var(--green-d);
+    margin-bottom: 20px;
+    line-height: 1.45;
+  }
+  .sec-desc {
+    font-size: .93rem;
+    color: var(--text-mid);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.9;
+  }
+
+  /* =============================================
+     Buttons
+  ============================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 36px;
+    border-radius: 50px;
+    font-size: .93rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    transition: all .3s var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(44,95,46,.32);
+  }
+  .btn-primary:hover {
+    background: var(--green-d);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(44,95,46,.42);
+  }
+  .btn-outline-w {
+    border: 2px solid rgba(255,255,255,.75);
+    color: var(--white);
+  }
+  .btn-outline-w:hover {
+    background: rgba(255,255,255,.15);
+    border-color: var(--white);
+    transform: translateY(-3px);
+  }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(181,135,58,.3);
+  }
+  .btn-gold:hover {
+    background: var(--gold-d);
+    transform: translateY(-3px);
+  }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* =============================================
+     HEADER
+  ============================================= */
+  #site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    transition: background .4s ease, box-shadow .4s ease;
+  }
+  #site-header.scrolled {
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 74px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 11px;
+  }
+  .logo-icon { font-size: 1.6rem; color: var(--white); transition: color .3s; }
+  .logo-text {
+    font-family: var(--ff-serif);
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: .06em;
+    transition: color .3s;
+  }
+  #site-header.scrolled .logo-icon,
+  #site-header.scrolled .logo-text { color: var(--green-d); }
+
+  .nav-list { display: flex; align-items: center; gap: 4px; }
+  .nav-link {
+    color: rgba(255,255,255,.92);
+    font-size: .88rem;
+    font-weight: 500;
+    padding: 9px 16px;
+    border-radius: 50px;
+    transition: all .3s;
+  }
+  .nav-link:hover { background: rgba(255,255,255,.15); }
+  .nav-link.nav-cta {
+    background: var(--gold);
+    color: var(--white);
+    padding: 10px 22px;
+    margin-left: 6px;
+  }
+  .nav-link.nav-cta:hover { background: var(--gold-d); }
+  #site-header.scrolled .nav-link { color: var(--text); }
+  #site-header.scrolled .nav-link:hover { background: var(--bg-off); color: var(--green); }
+  #site-header.scrolled .nav-link.nav-cta { color: var(--white); }
+  #site-header.scrolled .nav-link.nav-cta:hover { background: var(--gold-d); }
+  .nav-link.active-nav { color: var(--gold-l); }
+  #site-header.scrolled .nav-link.active-nav { color: var(--green); }
+
+  /* hamburger */
+  #hamburger { display: none; flex-direction: column; gap: 5.5px; padding: 6px; }
+  #hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all .32s var(--ease);
+  }
+  #site-header.scrolled #hamburger span { background: var(--text); }
+  #hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  #hamburger.open span:nth-child(2) { opacity: 0; }
+  #hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+  /* mobile drawer */
+  #main-nav {
+    position: fixed;
+    top: 0; right: -100%;
+    width: min(320px, 86vw);
+    height: 100%;
+    background: var(--white);
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; justify-content: center;
+    transition: right .38s var(--ease);
+    z-index: 999;
+  }
+  #main-nav.open { right: 0; }
+  .nav-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.42);
+    z-index: 998;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s;
+  }
+  .nav-overlay.show { opacity: 1; pointer-events: auto; }
+
+  /* =============================================
+     HERO
+  ============================================= */
+  #hero {
+    position: relative;
+    height: 100svh;
+    min-height: 620px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    color: var(--white);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1800&q=85');
+    background-size: cover;
+    background-position: center 55%;
+    transform: scale(1.06);
+    animation: heroZoom 16s ease-out forwards;
+  }
+  @keyframes heroZoom { to { transform: scale(1); } }
+
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(20,45,22,.72) 0%,
+      rgba(26,61,28,.58) 40%,
+      rgba(44,95,46,.35) 75%,
+      rgba(181,135,58,.22) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 0 24px;
+    max-width: 860px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--ff-latin);
+    font-size: .72rem; font-weight: 500;
+    letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold-l);
+    background: rgba(181,135,58,.22);
+    border: 1px solid rgba(240,201,106,.38);
+    padding: 8px 22px;
+    border-radius: 50px;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp .9s var(--ease) .3s forwards;
+  }
+  .hero-title {
+    font-family: var(--ff-serif);
+    font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.38;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 16px rgba(0,0,0,.28);
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) .55s forwards;
+  }
+  .hero-title .accent { color: var(--gold-l); }
+  .hero-sub {
+    font-size: clamp(.88rem, 1.8vw, 1.08rem);
+    letter-spacing: .16em;
+    color: rgba(255,255,255,.82);
+    margin-bottom: 44px;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) .8s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1s var(--ease) 1s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 44px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    color: rgba(255,255,255,.6);
+    font-family: var(--ff-latin);
+    font-size: .6rem; letter-spacing: .28em;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 52px;
+    background: linear-gradient(to bottom, rgba(255,255,255,.65), transparent);
+    animation: scrollDrop 2.2s ease infinite;
+  }
+  @keyframes scrollDrop {
+    0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    50%  { opacity: 1; transform: scaleY(1); }
+    100% { opacity: 0; transform: scaleY(1) translateY(52px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  /* =============================================
+     FEATURES
+  ============================================= */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+  }
+  .feature-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    padding: 44px 30px 36px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 3px solid transparent;
+    transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(44,95,46,.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+    border-bottom-color: var(--green);
+  }
+  .feature-icon {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-l));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px;
+    font-size: 1.5rem; color: var(--white);
+    box-shadow: 0 6px 20px rgba(44,95,46,.28);
+    transition: transform .35s var(--ease);
+  }
+  .feature-card:hover .feature-icon { transform: scale(1.1) rotate(-4deg); }
+  .feature-card h3 {
+    font-family: var(--ff-serif);
+    font-size: 1.06rem; color: var(--green-d);
+    margin-bottom: 14px;
+  }
+  .feature-card p { font-size: .87rem; color: var(--text-mid); line-height: 1.85; }
+
+  /* =============================================
+     SERVICES
+  ============================================= */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .4s var(--ease), box-shadow .4s;
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+
+  .service-img-wrap { position: relative; overflow: hidden; height: 230px; }
+  .service-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .7s var(--ease);
+  }
+  .service-card:hover .service-img-wrap img { transform: scale(1.07); }
+  .service-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,61,28,.55) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  .service-body { padding: 30px; }
+  .service-body h3 {
+    font-family: var(--ff-serif);
+    font-size: 1.22rem; color: var(--green-d);
+    margin-bottom: 12px;
+  }
+  .service-body p { font-size: .87rem; color: var(--text-mid); margin-bottom: 18px; line-height: 1.9; }
+  .service-list { display: flex; flex-direction: column; gap: 7px; }
+  .service-list li {
+    display: flex; align-items: center; gap: 9px;
+    font-size: .85rem; color: var(--text-mid);
+  }
+  .service-list i { color: var(--green); font-size: .78rem; flex-shrink: 0; }
+
+  /* =============================================
+     WORKS
+  ============================================= */
+  .works-filter {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    justify-content: center; margin-bottom: 52px;
+  }
+  .filter-btn {
+    padding: 10px 26px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    font-size: .86rem; font-weight: 500;
+    color: var(--text-mid);
+    background: var(--white);
+    transition: all .3s var(--ease);
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--green); border-color: var(--green);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(44,95,46,.26);
+    transform: translateY(-2px);
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  .work-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform .4s var(--ease), box-shadow .4s;
+  }
+  .work-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+  .work-card.hidden { display: none; }
+
+  .work-img-wrap { position: relative; overflow: hidden; height: 218px; }
+  .work-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .7s var(--ease);
+  }
+  .work-card:hover .work-img-wrap img { transform: scale(1.06); }
+
+  .work-badge {
+    position: absolute; top: 14px; left: 14px;
+    font-size: .7rem; font-weight: 700;
+    padding: 5px 14px; border-radius: 50px;
+    letter-spacing: .06em;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .badge-new      { background: rgba(44,95,46,.85);   color: #cff0d0; }
+  .badge-reform   { background: rgba(181,135,58,.85); color: #fde8c0; }
+  .badge-exterior { background: rgba(60,90,120,.85);  color: #c0d8f0; }
+
+  .work-info { padding: 24px 26px; }
+  .work-info h3 {
+    font-family: var(--ff-serif);
+    font-size: 1.02rem; color: var(--green-d);
+    margin-bottom: 9px; line-height: 1.5;
+  }
+  .work-meta {
+    display: flex; align-items: center; gap: 7px;
+    font-size: .78rem; color: var(--text-sub);
+    margin-bottom: 11px;
+  }
+  .work-meta i { color: var(--gold); }
+  .work-info p { font-size: .84rem; color: var(--text-mid); line-height: 1.85; }
+
+  /* =============================================
+     NUMBERS
+  ============================================= */
+  #numbers {
+    background:
+      linear-gradient(135deg, rgba(26,61,28,.94) 0%, rgba(28,70,30,.9) 60%, rgba(44,95,46,.85) 100%),
+      url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+    padding: 88px 0;
+  }
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 40px; text-align: center;
+    color: var(--white);
+  }
+  .number-item p {
+    font-size: .88rem;
+    color: rgba(255,255,255,.72);
+    margin-top: 8px; letter-spacing: .06em;
+  }
+  .number-val {
+    font-family: var(--ff-latin);
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 300;
+    color: var(--white); line-height: 1;
+  }
+  .number-unit {
+    font-size: clamp(1rem, 2.2vw, 1.5rem);
+    font-weight: 700; color: var(--gold-l);
+  }
+  .number-divider {
+    width: 28px; height: 2px;
+    background: var(--gold-l); opacity: .6;
+    margin: 14px auto 0;
+  }
+
+  /* =============================================
+     VOICE (お客様の声)
+  ============================================= */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+  .voice-card {
+    background: var(--white);
+    border-radius: var(--r-md);
+    padding: 34px 30px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    border-top: 3px solid var(--green);
+    transition: box-shadow .35s, transform .35s var(--ease);
+  }
+  .voice-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .voice-quote {
+    font-size: 3.2rem; line-height: 1;
+    color: var(--green); opacity: .18;
+    font-family: Georgia, serif;
+    position: absolute; top: 20px; right: 24px;
+  }
+  .voice-stars { color: var(--gold); font-size: .88rem; margin-bottom: 14px; }
+  .voice-text {
+    font-size: .88rem; color: var(--text-mid);
+    line-height: 1.9; margin-bottom: 20px;
+    font-style: italic;
+  }
+  .voice-author { display: flex; align-items: center; gap: 12px; }
+  .voice-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-l));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: .9rem;
+    font-family: var(--ff-serif); font-weight: 700;
+    flex-shrink: 0;
+  }
+  .voice-name { font-size: .85rem; font-weight: 700; color: var(--text); }
+  .voice-info { font-size: .76rem; color: var(--text-sub); margin-top: 2px; }
+
+  /* =============================================
+     COMPANY TABLE
+  ============================================= */
+  .company-wrapper {
+    background: var(--white);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+  .company-table { width: 100%; border-collapse: collapse; }
+  .company-table tr { border-bottom: 1px solid var(--border); }
+  .company-table tr:last-child { border-bottom: none; }
+  .company-table tr:hover td { background: rgba(44,95,46,.02); }
+  .company-table th {
+    width: 220px; padding: 22px 28px;
+    background: var(--bg-off);
+    font-weight: 600; font-size: .89rem;
+    color: var(--green-d); text-align: left;
+    vertical-align: top; white-space: nowrap;
+  }
+  .company-table th i { width: 20px; color: var(--gold); margin-right: 9px; }
+  .company-table td {
+    padding: 22px 28px; font-size: .89rem;
+    color: var(--text-mid); line-height: 1.85;
+  }
+  .company-table td a { color: var(--green); }
+  .company-table td a:hover { color: var(--gold); text-decoration: underline; }
+
+  /* =============================================
+     CONTACT
+  ============================================= */
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.65fr;
+    gap: 60px; align-items: start;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+  .contact-info-card {
+    background: var(--bg-off);
+    border-radius: var(--r-md);
+    padding: 28px;
+    display: flex; gap: 18px; align-items: flex-start;
+    border-left: 3px solid var(--green);
+    transition: box-shadow .3s, transform .3s var(--ease);
+  }
+  .contact-info-card:hover { transform: translateX(4px); box-shadow: var(--shadow-sm); }
+  .contact-info-card > i {
+    font-size: 1.55rem; color: var(--green);
+    margin-top: 3px; flex-shrink: 0;
+  }
+  .contact-info-label {
+    font-size: .78rem; font-weight: 600;
+    color: var(--text-sub); letter-spacing: .09em; margin-bottom: 5px;
+  }
+  .contact-phone {
+    font-family: var(--ff-latin);
+    font-size: 1.75rem; font-weight: 300;
+    color: var(--green); display: block; line-height: 1.25;
+    letter-spacing: .04em;
+  }
+  .contact-email {
+    font-size: .9rem; color: var(--green);
+    word-break: break-all;
+  }
+  .contact-phone:hover, .contact-email:hover { color: var(--gold); }
+  .contact-info-sub {
+    font-size: .77rem; color: var(--text-sub); margin-top: 5px;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 22px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .form-group { display: flex; flex-direction: column; gap: 9px; }
+  .form-group label {
+    font-size: .84rem; font-weight: 600; color: var(--text);
+  }
+  .required {
+    font-size: .68rem; background: #e53e3e; color: var(--white);
+    padding: 2px 7px; border-radius: 3px; margin-left: 7px;
+    vertical-align: middle; font-weight: 700;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 14px 17px;
+    border: 2px solid var(--border);
+    border-radius: var(--r-sm);
+    font-family: var(--ff-sans); font-size: .9rem;
+    color: var(--text); background: var(--white);
+    transition: border-color .3s, box-shadow .3s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(44,95,46,.11);
+  }
+  .form-group textarea { resize: vertical; min-height: 145px; }
+  .form-success {
+    text-align: center; font-weight: 600; font-size: .9rem;
+    min-height: 24px; padding: 8px 0;
+  }
+
+  /* =============================================
+     FOOTER
+  ============================================= */
+  #site-footer {
+    background: var(--bg-dark);
+    color: rgba(255,255,255,.65);
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 48px;
+    padding-top: 60px; padding-bottom: 44px; flex-wrap: wrap;
+  }
+  .footer-brand { max-width: 300px; }
+  .footer-logo-icon,
+  .footer-logo-text { color: var(--white); }
+  .footer-brand-desc {
+    font-size: .85rem; line-height: 1.85;
+    margin-top: 18px; color: rgba(255,255,255,.48);
+  }
+  .footer-nav ul { display: flex; flex-direction: column; gap: 11px; }
+  .footer-nav a {
+    font-size: .87rem; color: rgba(255,255,255,.58);
+    transition: color .3s;
+  }
+  .footer-nav a:hover { color: var(--gold-l); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.09);
+    text-align: center; padding: 22px 28px;
+    font-size: .76rem; color: rgba(255,255,255,.28);
+  }
+
+  /* =============================================
+     BACK TO TOP
+  ============================================= */
+  #back-to-top {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--green); color: var(--white);
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-md);
+    opacity: 0; pointer-events: none;
+    transform: translateY(20px);
+    transition: all .35s var(--ease);
+    z-index: 500;
+  }
+  #back-to-top.visible {
+    opacity: 1; pointer-events: auto; transform: none;
+  }
+  #back-to-top:hover {
+    background: var(--green-d);
+    transform: translateY(-4px);
+  }
+
+  /* =============================================
+     RESPONSIVE — Tablet ≤ 900px
+  ============================================= */
+  @media (max-width: 900px) {
+    .section { padding: 76px 0; }
+    .nav-list { display: none; }
+    #main-nav .nav-list {
+      display: flex; flex-direction: column;
+      gap: 4px; width: 100%;
+      padding: 88px 24px 28px;
+    }
+    #main-nav .nav-link {
+      display: block; width: 100%;
+      text-align: center; color: var(--text);
+      padding: 16px; font-size: 1rem;
+      border-radius: var(--r-sm);
+    }
+    #main-nav .nav-link:hover { background: var(--bg-off); color: var(--green); }
+    #main-nav .nav-link.nav-cta {
+      background: var(--green); color: var(--white); margin-top: 12px;
+    }
+    #hamburger { display: flex; z-index: 1001; }
+    .company-table th { width: 150px; padding: 18px 20px; }
+    .company-table td { padding: 18px 20px; }
+    .contact-wrapper { grid-template-columns: 1fr; gap: 44px; }
+  }
+
+  /* =============================================
+     RESPONSIVE — Mobile ≤ 600px
+  ============================================= */
+  @media (max-width: 600px) {
+    .section { padding: 60px 0; }
+    .sec-hd { margin-bottom: 44px; }
+    .hero-title { font-size: 2.1rem; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn { width: 100%; max-width: 300px; justify-content: center; }
+    .features-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .works-grid  { grid-template-columns: 1fr; }
+    .voice-grid  { grid-template-columns: 1fr; }
+    .numbers-grid { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+    .form-row { grid-template-columns: 1fr; }
+    .company-table,
+    .company-table tbody,
+    .company-table tr,
+    .company-table th,
+    .company-table td { display: block; width: 100%; }
+    .company-table th { padding: 14px 20px 5px; border-bottom: none; font-size: .82rem; }
+    .company-table td { padding: 5px 20px 14px; }
+    .footer-inner { flex-direction: column; gap: 36px; }
+    .footer-nav ul { flex-direction: row; flex-wrap: wrap; gap: 14px; }
+    #back-to-top { bottom: 20px; right: 20px; width: 44px; height: 44px; }
+  }
+  </style>
+</head>
+
+<body>
+
+<!-- =============================================
+     HEADER
+============================================= -->
+<header id="site-header">
+  <div class="header-inner container">
+    <a href="#hero" class="logo">
+      <span class="logo-icon"><i class="fas fa-house-chimney"></i></span>
+      <span class="logo-text">匠建工務店</span>
+    </a>
+    <nav id="main-nav" aria-label="メインナビゲーション">
+      <ul class="nav-list">
+        <li><a href="#about"   class="nav-link">私たちについて</a></li>
+        <li><a href="#services" class="nav-link">サービス</a></li>
+        <li><a href="#works"   class="nav-link">施工実績</a></li>
+        <li><a href="#voice"   class="nav-link">お客様の声</a></li>
+        <li><a href="#company" class="nav-link">会社概要</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <button id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<section id="hero" aria-label="ヒーロー">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-badge"><i class="fas fa-award"></i>地域密着 × 創業30年の信頼</p>
+    <h1 class="hero-title">
+      あなたの暮らしを、<br>
+      <span class="accent">想いを形に</span>する工務店
+    </h1>
+    <p class="hero-sub">注文住宅 &ensp;／&ensp; リフォーム &ensp;／&ensp; リノベーション</p>
+    <div class="hero-btns">
+      <a href="#works"   class="btn btn-primary"><i class="fas fa-images"></i>施工実績を見る</a>
+      <a href="#contact" class="btn btn-outline-w"><i class="fas fa-comment-dots"></i>無料相談はこちら</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- =============================================
+     FEATURES / ABOUT
+============================================= -->
+<section id="about" class="section bg-off" aria-label="私たちについて">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">About us</p>
+      <h2 class="sec-title">匠建工務店について</h2>
+      <p class="sec-desc">創業30年、地域の皆様の大切な暮らしに寄り添い続けてきた工務店です。</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card sa d1">
+        <div class="feature-icon"><i class="fas fa-medal"></i></div>
+        <h3>30年の実績</h3>
+        <p>1994年の創業以来、地域に根ざした家づくりを続け、1,200棟以上の施工実績を積み重ねてきました。</p>
+      </article>
+      <article class="feature-card sa d2">
+        <div class="feature-icon"><i class="fas fa-people-group"></i></div>
+        <h3>自社職人による施工</h3>
+        <p>外注に頼らず自社の熟練職人が施工。品質管理を徹底し、安心の仕上がりをお届けします。</p>
+      </article>
+      <article class="feature-card sa d3">
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>10年間の無償保証</h3>
+        <p>施工完了後も10年間の無償保証と定期点検で、建てた後も安心してお住まいいただけます。</p>
+      </article>
+      <article class="feature-card sa d4">
+        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+        <h3>省エネ・環境配慮</h3>
+        <p>ZEH対応・長期優良住宅など、環境にも家計にも優しい次世代の住宅をご提案します。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICES
+============================================= -->
+<section id="services" class="section" aria-label="サービス">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">Services</p>
+      <h2 class="sec-title">サービス内容</h2>
+      <p class="sec-desc">新築からリフォームまで、住まいに関するご要望をワンストップで対応します。</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card sa d1">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=800&q=80"
+               alt="注文住宅" loading="lazy">
+        </div>
+        <div class="service-body">
+          <h3>注文住宅</h3>
+          <p>お客様の夢やライフスタイルに合わせた完全自由設計の住宅をご提供。間取り・素材・設備まで細部にこだわります。</p>
+          <ul class="service-list">
+            <li><i class="fas fa-check"></i>設計・施工一貫対応</li>
+            <li><i class="fas fa-check"></i>ZEH・長期優良住宅対応</li>
+            <li><i class="fas fa-check"></i>耐震等級3標準装備</li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card sa d2">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80"
+               alt="リフォーム" loading="lazy">
+        </div>
+        <div class="service-body">
+          <h3>リフォーム</h3>
+          <p>キッチン・浴室・外壁など部分的なリフォームから、住宅全体のリノベーションまで幅広く対応します。</p>
+          <ul class="service-list">
+            <li><i class="fas fa-check"></i>水回り全般対応</li>
+            <li><i class="fas fa-check"></i>バリアフリー改修</li>
+            <li><i class="fas fa-check"></i>断熱・省エネ改修</li>
+          </ul>
+        </div>
+      </article>
+      <article class="service-card sa d3">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80"
+               alt="外構・エクステリア" loading="lazy">
+        </div>
+        <div class="service-body">
+          <h3>外構・エクステリア</h3>
+          <p>門扉・フェンス・駐車場・庭・ウッドデッキなど、建物と調和した外構デザインをご提案します。</p>
+          <ul class="service-list">
+            <li><i class="fas fa-check"></i>カーポート・ガレージ設置</li>
+            <li><i class="fas fa-check"></i>庭・植栽デザイン</li>
+            <li><i class="fas fa-check"></i>防犯・防草対策</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     WORKS
+============================================= -->
+<section id="works" class="section bg-off" aria-label="施工実績">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">Works</p>
+      <h2 class="sec-title">施工実績</h2>
+      <p class="sec-desc">これまでに手がけた住まいの一部をご紹介します。</p>
+    </div>
+    <div class="works-filter sa">
+      <button class="filter-btn active" data-filter="all">すべて</button>
+      <button class="filter-btn" data-filter="new">注文住宅</button>
+      <button class="filter-btn" data-filter="reform">リフォーム</button>
+      <button class="filter-btn" data-filter="exterior">外構</button>
+    </div>
+    <div class="works-grid" id="works-grid">
+      <article class="work-card sa d1" data-category="new">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+               alt="平屋スタイルの和モダン住宅" loading="lazy">
+          <span class="work-badge badge-new">注文住宅</span>
+        </div>
+        <div class="work-info">
+          <h3>平屋スタイルの和モダン住宅</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>神奈川県横浜市 ｜ 2024年3月完工</p>
+          <p>延床面積120㎡。縁側と中庭を設けた開放感あふれる平屋住宅。自然素材をふんだんに使用した木の温もりを感じる空間。</p>
+        </div>
+      </article>
+      <article class="work-card sa d2" data-category="new">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+               alt="吹き抜けリビングの2階建て住宅" loading="lazy">
+          <span class="work-badge badge-new">注文住宅</span>
+        </div>
+        <div class="work-info">
+          <h3>吹き抜けリビングの2階建て住宅</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>東京都世田谷区 ｜ 2024年1月完工</p>
+          <p>延床面積168㎡。2階まで続く大きな吹き抜けリビングが家族の笑顔をつなぐ。ZEH対応で光熱費も安心。</p>
+        </div>
+      </article>
+      <article class="work-card sa d3" data-category="reform">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80"
+               alt="水回り全面リノベーション" loading="lazy">
+          <span class="work-badge badge-reform">リフォーム</span>
+        </div>
+        <div class="work-info">
+          <h3>水回り全面リノベーション</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>神奈川県川崎市 ｜ 2023年11月完工</p>
+          <p>築25年の戸建て住宅のキッチン・浴室・洗面台・トイレを全面刷新。最新設備で快適な暮らしに生まれ変わりました。</p>
+        </div>
+      </article>
+      <article class="work-card sa d1" data-category="new">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+               alt="ガレージハウス付きモダン住宅" loading="lazy">
+          <span class="work-badge badge-new">注文住宅</span>
+        </div>
+        <div class="work-info">
+          <h3>ガレージハウス付きモダン住宅</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>埼玉県さいたま市 ｜ 2023年9月完工</p>
+          <p>延床面積195㎡。1階にビルトインガレージを設けたカーライフを楽しむための住宅。耐震等級3取得。</p>
+        </div>
+      </article>
+      <article class="work-card sa d2" data-category="exterior">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80"
+               alt="ナチュラルガーデン外構工事" loading="lazy">
+          <span class="work-badge badge-exterior">外構</span>
+        </div>
+        <div class="work-info">
+          <h3>ナチュラルガーデン外構工事</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>千葉県松戸市 ｜ 2023年7月完工</p>
+          <p>天然石とウッドデッキを組み合わせたナチュラルテイストの外構。植栽と照明で夜も美しい外観を実現。</p>
+        </div>
+      </article>
+      <article class="work-card sa d3" data-category="reform">
+        <div class="work-img-wrap">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80"
+               alt="築30年戸建て 断熱フルリノベ" loading="lazy">
+          <span class="work-badge badge-reform">リフォーム</span>
+        </div>
+        <div class="work-info">
+          <h3>築30年戸建て　断熱フルリノベ</h3>
+          <p class="work-meta"><i class="fas fa-map-marker-alt"></i>東京都杉並区 ｜ 2023年5月完工</p>
+          <p>全室の断熱材を入れ替え、内窓設置で夏涼しく冬暖かい家へ。光熱費を年間約40%削減した省エネ改修事例。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     NUMBERS
+============================================= -->
+<section id="numbers" aria-label="実績数値">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-item sa d1">
+        <div><span class="number-val" data-target="1200">0</span><span class="number-unit">棟以上</span></div>
+        <div class="number-divider"></div>
+        <p>累計施工実績</p>
+      </div>
+      <div class="number-item sa d2">
+        <div><span class="number-val" data-target="98">0</span><span class="number-unit">%</span></div>
+        <div class="number-divider"></div>
+        <p>お客様満足度</p>
+      </div>
+      <div class="number-item sa d3">
+        <div><span class="number-val" data-target="30">0</span><span class="number-unit">年</span></div>
+        <div class="number-divider"></div>
+        <p>創業からの年数</p>
+      </div>
+      <div class="number-item sa d4">
+        <div><span class="number-val" data-target="25">0</span><span class="number-unit">名</span></div>
+        <div class="number-divider"></div>
+        <p>自社職人数</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     VOICE（お客様の声）— 追加セクション
+============================================= -->
+<section id="voice" class="section" aria-label="お客様の声">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">Customer Voice</p>
+      <h2 class="sec-title">お客様の声</h2>
+      <p class="sec-desc">実際にお住まいになったお客様からいただいた声をご紹介します。</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card sa d1">
+        <span class="voice-quote">"</span>
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">担当の方が細かい要望にも丁寧に対応してくださり、理想以上の家ができました。アフターフォローも迅速で、本当に安心してお任せできました。</p>
+        <div class="voice-author">
+          <div class="voice-avatar">田</div>
+          <div>
+            <p class="voice-name">田中様ご家族</p>
+            <p class="voice-info">横浜市 ／ 注文住宅 ／ 2024年3月入居</p>
+          </div>
+        </div>
+      </div>
+      <div class="voice-card sa d2">
+        <span class="voice-quote">"</span>
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">リフォームを3社で比較しましたが、提案力と誠実さで匠建工務店さんに決めました。工事中の説明も丁寧で、仕上がりにも大満足です。</p>
+        <div class="voice-author">
+          <div class="voice-avatar">鈴</div>
+          <div>
+            <p class="voice-name">鈴木様</p>
+            <p class="voice-info">川崎市 ／ 水回りリフォーム ／ 2023年11月完工</p>
+          </div>
+        </div>
+      </div>
+      <div class="voice-card sa d3">
+        <span class="voice-quote">"</span>
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">外構工事をお願いしましたが、植栽の提案センスが抜群でした。近所の方にも「素敵なお庭ですね」と言っていただき、毎朝帰宅が楽しみです。</p>
+        <div class="voice-author">
+          <div class="voice-avatar">山</div>
+          <div>
+            <p class="voice-name">山本様</p>
+            <p class="voice-info">松戸市 ／ 外構工事 ／ 2023年7月完工</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     COMPANY
+============================================= -->
+<section id="company" class="section bg-off" aria-label="会社概要">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">Company</p>
+      <h2 class="sec-title">会社概要</h2>
+    </div>
+    <div class="company-wrapper sa">
+      <table class="company-table">
+        <tbody>
+          <tr><th><i class="fas fa-building"></i>会社名</th><td>株式会社 匠建工務店</td></tr>
+          <tr><th><i class="fas fa-calendar"></i>設立</th><td>1994年（平成6年）4月1日</td></tr>
+          <tr><th><i class="fas fa-user-tie"></i>代表取締役</th><td>田中 匠（たなか たくみ）</td></tr>
+          <tr><th><i class="fas fa-map-marker-alt"></i>所在地</th><td>〒231-0001<br>神奈川県横浜市中区山下町1-1-1 匠建ビル3F</td></tr>
+          <tr><th><i class="fas fa-phone"></i>電話番号</th><td><a href="tel:045-000-0000">045-000-0000</a></td></tr>
+          <tr><th><i class="fas fa-fax"></i>FAX</th><td>045-000-0001</td></tr>
+          <tr><th><i class="fas fa-envelope"></i>メール</th><td><a href="mailto:info@shotoken-kouji.example.com">info@shotoken-kouji.example.com</a></td></tr>
+          <tr><th><i class="fas fa-yen-sign"></i>資本金</th><td>3,000万円</td></tr>
+          <tr><th><i class="fas fa-users"></i>従業員数</th><td>35名（2024年4月現在）</td></tr>
+          <tr><th><i class="fas fa-clipboard-list"></i>事業内容</th><td>注文住宅の設計・施工、リフォーム・リノベーション、外構・エクステリア工事、不動産仲介</td></tr>
+          <tr><th><i class="fas fa-certificate"></i>許可・登録</th><td>
+            建設業許可 神奈川県知事許可（般-06）第12345号<br>
+            一級建築士事務所 神奈川県知事登録 第9876号<br>
+            宅地建物取引業者 神奈川県知事（2）第56789号
+          </td></tr>
+          <tr><th><i class="fas fa-bank"></i>取引銀行</th><td>横浜銀行 山下町支店 ／ 三菱UFJ銀行 横浜支店</td></tr>
+          <tr><th><i class="fas fa-map"></i>営業エリア</th><td>神奈川県・東京都・埼玉県・千葉県（その他要相談）</td></tr>
+          <tr><th><i class="fas fa-clock"></i>営業時間</th><td>月〜土 9:00〜18:00（日曜・祝日定休）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     CONTACT
+============================================= -->
+<section id="contact" class="section" aria-label="お問い合わせ">
+  <div class="container">
+    <div class="sec-hd sa">
+      <p class="sec-label">Contact</p>
+      <h2 class="sec-title">お問い合わせ</h2>
+      <p class="sec-desc">家づくり・リフォームのご相談はお気軽にどうぞ。無料でご相談を承ります。</p>
+    </div>
+    <div class="contact-wrapper">
+      <div class="contact-info sa sa-left">
+        <div class="contact-info-card">
+          <i class="fas fa-phone-volume"></i>
+          <div>
+            <p class="contact-info-label">お電話でのご相談</p>
+            <a href="tel:045-000-0000" class="contact-phone">045-000-0000</a>
+            <p class="contact-info-sub">受付時間：月〜土 9:00〜18:00</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <i class="fas fa-envelope-open-text"></i>
+          <div>
+            <p class="contact-info-label">メールでのご相談</p>
+            <a href="mailto:info@shotoken-kouji.example.com" class="contact-email">info@shotoken-kouji.example.com</a>
+            <p class="contact-info-sub">24時間受付・2営業日以内に返信</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <i class="fas fa-car"></i>
+          <div>
+            <p class="contact-info-label">無料出張相談</p>
+            <p style="font-size:.9rem;color:var(--text);font-weight:600;margin:4px 0;">神奈川・東京・埼玉・千葉</p>
+            <p class="contact-info-sub">ご自宅にお伺いしてご相談いただけます</p>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form sa sa-right" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">お名前 <span class="required">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="田中 太郎" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">電話番号</label>
+            <input type="tel" id="phone" name="phone" placeholder="090-0000-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">メールアドレス <span class="required">必須</span></label>
+          <input type="email" id="email" name="email" placeholder="example@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="category">ご相談内容</label>
+          <select id="category" name="category">
+            <option value="">選択してください</option>
+            <option value="new">注文住宅について</option>
+            <option value="reform">リフォームについて</option>
+            <option value="exterior">外構・エクステリアについて</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">ご相談内容・ご要望 <span class="required">必須</span></label>
+          <textarea id="message" name="message" rows="5" placeholder="ご要望やご質問をご自由にお書きください。" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">送信する <i class="fas fa-paper-plane"></i></button>
+        <p id="form-success" class="form-success" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer id="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <span class="logo-icon footer-logo-icon"><i class="fas fa-house-chimney"></i></span>
+        <span class="logo-text footer-logo-text">匠建工務店</span>
+      </a>
+      <p class="footer-brand-desc">地域に根ざした丁寧な家づくり。<br>あなたの夢を形にします。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <ul>
+        <li><a href="#about">私たちについて</a></li>
+        <li><a href="#services">サービス</a></li>
+        <li><a href="#works">施工実績</a></li>
+        <li><a href="#voice">お客様の声</a></li>
+        <li><a href="#company">会社概要</a></li>
+        <li><a href="#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2024 株式会社 匠建工務店. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="ページトップへ戻る">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+'use strict';
+
+/* ─── ヘッダー スクロール変化 ─── */
+(function() {
+  const h = document.getElementById('site-header');
+  const upd = () => h.classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+
+/* ─── ハンバーガー ─── */
+(function() {
+  const btn = document.getElementById('hamburger');
+  const nav = document.getElementById('main-nav');
+  if (!btn || !nav) return;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'nav-overlay';
+  document.body.appendChild(overlay);
+
+  const open  = () => { btn.classList.add('open');    nav.classList.add('open');    overlay.classList.add('show');    document.body.style.overflow='hidden'; btn.setAttribute('aria-expanded','true');  };
+  const close = () => { btn.classList.remove('open'); nav.classList.remove('open'); overlay.classList.remove('show'); document.body.style.overflow='';       btn.setAttribute('aria-expanded','false'); };
+
+  btn.addEventListener('click', () => btn.classList.contains('open') ? close() : open());
+  overlay.addEventListener('click', close);
+  nav.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ─── スクロールアニメーション ─── */
+(function() {
+  const els = document.querySelectorAll('.sa');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ─── カウントアップ ─── */
+(function() {
+  const items = document.querySelectorAll('.number-val[data-target]');
+  if (!items.length) return;
+
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const animate = (el, target) => {
+    const dur = 1800, start = performance.now();
+    const step = now => {
+      const p = Math.min((now - start) / dur, 1);
+      el.textContent = Math.floor(easeOut(p) * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  };
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animate(e.target, parseInt(e.target.dataset.target, 10));
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  items.forEach(el => io.observe(el));
+})();
+
+/* ─── 施工実績フィルター ─── */
+(function() {
+  const btns  = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.work-card');
+  if (!btns.length) return;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cards.forEach(c => {
+        const show = f === 'all' || c.dataset.category === f;
+        c.classList.toggle('hidden', !show);
+        if (show) {
+          c.classList.remove('visible');
+          void c.offsetWidth;
+          c.classList.add('visible');
+        }
+      });
+    });
+  });
+})();
+
+/* ─── フォーム ─── */
+(function() {
+  const form = document.getElementById('contact-form');
+  const msg  = document.getElementById('form-success');
+  if (!form) return;
+
+  const validEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name  = form.querySelector('#name').value.trim();
+    const email = form.querySelector('#email').value.trim();
+    const text  = form.querySelector('#message').value.trim();
+
+    if (!name || !email || !text) {
+      msg.style.color = '#e53e3e';
+      msg.textContent = '⚠️ 必須項目をすべてご入力ください。';
+      setTimeout(() => msg.textContent = '', 4000);
+      return;
+    }
+    if (!validEmail(email)) {
+      msg.style.color = '#e53e3e';
+      msg.textContent = '⚠️ 正しいメールアドレスを入力してください。';
+      setTimeout(() => msg.textContent = '', 4000);
+      return;
+    }
+
+    const sub = form.querySelector('button[type="submit"]');
+    sub.disabled = true;
+    sub.textContent = '送信中...';
+    setTimeout(() => {
+      form.reset();
+      sub.disabled = false;
+      sub.innerHTML = '送信する <i class="fas fa-paper-plane"></i>';
+      msg.style.color = '#2c5f2e';
+      msg.textContent = '✅ お問い合わせを受け付けました。2営業日以内にご連絡いたします。';
+      setTimeout(() => msg.textContent = '', 6000);
+    }, 900);
+  });
+})();
+
+/* ─── ページトップへ ─── */
+(function() {
+  const btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', () => btn.classList.toggle('visible', window.scrollY > 400), { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+})();
+
+/* ─── スムーズスクロール ─── */
+(function() {
+  const header = document.getElementById('site-header');
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight ?? 74);
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+})();
+
+/* ─── ナビアクティブ連動 ─── */
+(function() {
+  const sections = document.querySelectorAll('section[id]');
+  const links    = document.querySelectorAll('.nav-link[href^="#"]');
+  if (!sections.length || !links.length) return;
+
+  const upd = () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+    });
+    links.forEach(l => l.classList.toggle('active-nav', l.getAttribute('href').slice(1) === cur));
+  };
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+})();
+</script>
+
+</body>
+</html>

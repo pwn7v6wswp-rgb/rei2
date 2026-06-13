@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新都建設株式会社 一級建築士事務所monocoto｜医院建築・店舗建築・住宅建築のトータルコンサルタント</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <a href="#hero">
+          <span class="logo-main">新都建設株式会社</span>
+          <span class="logo-sub">一級建築士事務所 monocoto</span>
+        </a>
+      </div>
+      <nav id="global-nav">
+        <ul class="nav-list">
+          <li><a href="#about">会社案内</a></li>
+          <li><a href="#services">サービス</a></li>
+          <li><a href="#works">施工実績</a></li>
+          <li><a href="#monocoto">設計について</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <button class="hamburger" id="hamburger-btn" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイルメニュー -->
+  <nav id="mobile-nav" class="mobile-nav">
+    <ul>
+      <li><a href="#about" class="mobile-nav-link">会社案内</a></li>
+      <li><a href="#services" class="mobile-nav-link">サービス</a></li>
+      <li><a href="#works" class="mobile-nav-link">施工実績</a></li>
+      <li><a href="#monocoto" class="mobile-nav-link">設計について</a></li>
+      <li><a href="#contact" class="mobile-nav-link">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ヒーローセクション -->
+  <section id="hero" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-catch-en">Be a ChangeBuilder.</p>
+      <h1 class="hero-title">医院・店舗・住宅の<br />トータルコンサルタント</h1>
+      <p class="hero-desc">設計から施工まで、お客様の夢を形にします。<br />京都を拠点に、人と建物の豊かな関係を創造し続けます。</p>
+      <a href="#works" class="btn-primary">施工実績を見る</a>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- サービスセクション -->
+  <section id="services" class="section services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">SERVICES</span>
+        <h2 class="section-title">私たちのサービス</h2>
+        <p class="section-desc">医院・クリニック、店舗・商業施設、住宅まで。<br />企画・設計・施工のワンストップサービスを提供します。</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-hospital"></i>
+          </div>
+          <h3 class="service-title">医院建築</h3>
+          <p class="service-desc">クリニック・診療所の新築・改築をトータルサポート。患者様と医療従事者の双方に配慮した、機能的で温かみのある空間を設計します。</p>
+          <ul class="service-list">
+            <li>内科・外科クリニック</li>
+            <li>歯科医院</li>
+            <li>整形外科・皮膚科</li>
+            <li>調剤薬局</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-store"></i>
+          </div>
+          <h3 class="service-title">店舗建築</h3>
+          <p class="service-desc">飲食・小売・サービス業など、様々な業種の店舗を手がけてきました。ブランドコンセプトを空間で表現し、集客力を高めるデザインを提案します。</p>
+          <ul class="service-list">
+            <li>飲食店・カフェ</li>
+            <li>美容室・エステ</li>
+            <li>物販店・ショップ</li>
+            <li>オフィス・事務所</li>
+          </ul>
+        </article>
+        <article class="service-card">
+          <div class="service-icon">
+            <i class="fas fa-home"></i>
+          </div>
+          <h3 class="service-title">住宅建築</h3>
+          <p class="service-desc">お客様の暮らし方・価値観に合わせたオーダーメイドの住まいを提案。一級建築士事務所monocotoが、長く愛される住空間を実現します。</p>
+          <ul class="service-list">
+            <li>注文住宅</li>
+            <li>リノベーション</li>
+            <li>二世帯住宅</li>
+            <li>小さな家・狭小住宅</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 施工実績セクション -->
+  <section id="works" class="section works-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">WORKS</span>
+        <h2 class="section-title">これまでの仕事</h2>
+        <p class="section-desc">医院・店舗・住宅など、様々なプロジェクトの施工実績をご紹介します。</p>
+      </div>
+
+      <!-- フィルターボタン -->
+      <div class="works-filter">
+        <button class="filter-btn active" data-filter="all">すべて</button>
+        <button class="filter-btn" data-filter="clinic">医院</button>
+        <button class="filter-btn" data-filter="shop">店舗</button>
+        <button class="filter-btn" data-filter="house">住宅</button>
+      </div>
+
+      <!-- 施工実績グリッド -->
+      <div class="works-grid" id="works-grid">
+
+        <!-- 医院 -->
+        <article class="work-card" data-category="clinic" data-link="https://www.shinto-group.jp/works-list/internal/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80" alt="こなか医院" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag clinic">医院</span>
+            <h3 class="work-title">こなか医院</h3>
+            <p class="work-meta">京都府 ／ 内科・小児科クリニック</p>
+            <p class="work-summary">患者様が安心して通えるよう、明るく開放的な待合スペースと動線を重視した設計。木材を随所に取り入れた温かみのある内装が特徴です。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="clinic" data-link="https://www.shinto-group.jp/works-list/ortho/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=800&q=80" alt="なかむら整形外科クリニック" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag clinic">医院</span>
+            <h3 class="work-title">なかむら整形外科クリニック</h3>
+            <p class="work-meta">京都府 ／ 整形外科クリニック</p>
+            <p class="work-summary">バリアフリーを徹底した広々とした待合・廊下設計。リハビリ室と診察室の動線を整理し、患者様とスタッフ双方にとって使いやすい医療空間を実現しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="clinic" data-link="https://www.shinto-group.jp/works-list/derma/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80" alt="かわばた皮フ科クリニック" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag clinic">医院</span>
+            <h3 class="work-title">かわばた皮フ科クリニック</h3>
+            <p class="work-meta">京都府 ／ 皮膚科クリニック</p>
+            <p class="work-summary">角地の立地を活かした視認性の高い外観デザイン。内部は診療スペースを効率よく配置し、プライバシーにも配慮した設計です。</p>
+          </div>
+        </article>
+
+        <!-- 店舗 -->
+        <article class="work-card" data-category="shop" data-link="https://www.shinto-group.jp/works-list/store/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="カフェ＆ベーカリー CLEF" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag shop">店舗</span>
+            <h3 class="work-title">カフェ＆ベーカリー CLEF</h3>
+            <p class="work-meta">京都府 ／ 飲食店</p>
+            <p class="work-summary">木と石を組み合わせたナチュラルモダンな内装。厨房と客席の動線を最適化し、スタッフの作業効率と居心地の良さを両立した空間です。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="shop" data-link="https://www.shinto-group.jp/works-list/store/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80" alt="ヘアサロン MOD" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag shop">店舗</span>
+            <h3 class="work-title">ヘアサロン MOD</h3>
+            <p class="work-meta">京都府 ／ 美容室</p>
+            <p class="work-summary">ブランドイメージに合わせたシックでラグジュアリーな空間。個室感のあるシャンプーブースと、明るいスタイリングスペースを巧みに配置しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="shop" data-link="https://www.shinto-group.jp/works-list/store/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="セレクトショップ NOREN" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag shop">店舗</span>
+            <h3 class="work-title">セレクトショップ NOREN</h3>
+            <p class="work-meta">京都府 ／ 物販店</p>
+            <p class="work-summary">京都らしい和モダンの意匠を取り入れた外観と内装。商品が映える落ち着いた照明計画と、回遊性のある陳列レイアウトが好評です。</p>
+          </div>
+        </article>
+
+        <!-- 住宅 -->
+        <article class="work-card" data-category="house" data-link="https://www.shinto-group.jp/works-list/house/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="小さな家" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag house">住宅</span>
+            <h3 class="work-title">小さな家</h3>
+            <p class="work-meta">京都府 ／ 注文住宅（狭小地）</p>
+            <p class="work-summary">限られた敷地を最大限に活かした3階建て住宅。吹き抜けとトップライトで採光を確保し、広がりを感じる豊かな住空間を実現しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="house" data-link="https://www.shinto-group.jp/works-list/house/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="中庭のある家" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag house">住宅</span>
+            <h3 class="work-title">中庭のある家</h3>
+            <p class="work-meta">京都府 ／ 注文住宅</p>
+            <p class="work-summary">コの字型のプランニングで中庭を囲む住まい。プライバシーを確保しながら自然光と緑を室内に取り込み、四季を感じる豊かな暮らしを提案しました。</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-category="house" data-link="https://www.shinto-group.jp/works-list/house/">
+          <div class="work-img-wrap">
+            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80" alt="和モダンの家" loading="lazy" />
+            <div class="work-overlay">
+              <span class="work-detail-label">詳細を見る</span>
+            </div>
+          </div>
+          <div class="work-info">
+            <span class="work-tag house">住宅</span>
+            <h3 class="work-title">和モダンの家</h3>
+            <p class="work-meta">京都府 ／ 住宅リノベーション</p>
+            <p class="work-summary">築50年の町家を現代の生活スタイルに合わせてリノベーション。伝統的な京町家の意匠を活かしながら、断熱・耐震性能を大幅に向上させました。</p>
+          </div>
+        </article>
+
+      </div><!-- /works-grid -->
+
+      <div class="works-more">
+        <a href="#contact" class="btn-outline">施工実績についてのお問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- monocoto / 設計についてセクション -->
+  <section id="monocoto" class="section monocoto-section">
+    <div class="container monocoto-inner">
+      <div class="monocoto-text">
+        <span class="section-label">DESIGN</span>
+        <h2 class="section-title">一級建築士事務所<br /><em>monocoto</em> について</h2>
+        <p>monocotoは新都建設株式会社が運営する設計部門です。「ものと事をつなぐ」という思いを込めて名付けました。</p>
+        <p>お客様の想いや要望を丁寧にヒアリングし、機能性・デザイン性・コストのバランスを取りながら最適な建築プランを提案します。設計から施工まで一貫してサポートすることで、理想の空間を実現します。</p>
+        <p>医院・店舗・住宅と幅広い建築に対応し、京都を拠点に近畿圏各地での実績を積み重ねています。</p>
+        <a href="#contact" class="btn-primary">設計についてご相談する</a>
+      </div>
+      <div class="monocoto-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="設計事務所のイメージ" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 会社概要セクション -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">ABOUT</span>
+        <h2 class="section-title">会社概要</h2>
+      </div>
+      <div class="about-grid">
+        <table class="about-table">
+          <tbody>
+            <tr>
+              <th>会社名</th>
+              <td>新都建設株式会社</td>
+            </tr>
+            <tr>
+              <th>設計部門</th>
+              <td>一級建築士事務所 monocoto</td>
+            </tr>
+            <tr>
+              <th>所在地</th>
+              <td>
+                〒604-8425<br />
+                京都府京都市中京区西ノ京銅駝町43-1<br />
+                （京都本社）
+              </td>
+            </tr>
+            <tr>
+              <th>電話番号</th>
+              <td>075-XXX-XXXX</td>
+            </tr>
+            <tr>
+              <th>FAX</th>
+              <td>075-XXX-XXXX</td>
+            </tr>
+            <tr>
+              <th>営業時間</th>
+              <td>平日 9:00〜18:00（土日祝・年末年始を除く）</td>
+            </tr>
+            <tr>
+              <th>業務内容</th>
+              <td>建築工事全般、設計・監理、内装工事、リノベーション</td>
+            </tr>
+            <tr>
+              <th>許可・資格</th>
+              <td>
+                一級建築士事務所（京都府知事登録）<br />
+                建設業許可（京都府知事許可）<br />
+                一級建築士、二級建築士在籍
+              </td>
+            </tr>
+            <tr>
+              <th>対応エリア</th>
+              <td>京都府・大阪府・兵庫県・滋賀県・奈良県・近畿圏全域</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="about-map">
+          <iframe
+            src="https://maps.google.com/maps?q=京都府京都市中京区西ノ京銅駝町43-1&hl=ja&output=embed&z=16"
+            width="100%"
+            height="300"
+            style="border:0; display:block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="新都グループ 所在地マップ"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせセクション -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">CONTACT</span>
+        <h2 class="section-title">お問い合わせ</h2>
+        <p class="section-desc">ご相談・お見積もりはお気軽にどうぞ。<br />専門スタッフが丁寧にご対応いたします。</p>
+      </div>
+      <div class="contact-inner">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <div>
+              <span class="contact-label">お電話でのお問い合わせ</span>
+              <a href="tel:075XXXXXXXX" class="contact-tel">075-XXX-XXXX</a>
+              <span class="contact-hours">平日 9:00〜18:00</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <span class="contact-label">メールでのお問い合わせ</span>
+              <a href="mailto:info@shinto-group.jp" class="contact-email">info@shinto-group.jp</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div>
+              <span class="contact-label">所在地</span>
+              <address>〒604-8425<br />京都府京都市中京区西ノ京銅駝町43-1</address>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">お名前 <span class="required">必須</span></label>
+            <input type="text" id="name" name="name" placeholder="例：山田 太郎" required />
+          </div>
+          <div class="form-group">
+            <label for="company">会社名・法人名</label>
+            <input type="text" id="company" name="company" placeholder="例：株式会社〇〇" />
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス <span class="required">必須</span></label>
+            <input type="email" id="email" name="email" placeholder="例：example@mail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="tel">電話番号</label>
+            <input type="tel" id="tel" name="tel" placeholder="例：075-XXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="category">ご相談内容 <span class="required">必須</span></label>
+            <select id="category" name="category" required>
+              <option value="">選択してください</option>
+              <option value="clinic">医院・クリニック建築</option>
+              <option value="shop">店舗・商業施設建築</option>
+              <option value="house">住宅建築・リノベーション</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">メッセージ <span class="required">必須</span></label>
+            <textarea id="message" name="message" rows="5" placeholder="ご相談内容をご記入ください" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-submit">送信する</button>
+          <div class="form-success" id="form-success" style="display:none;">
+            <i class="fas fa-check-circle"></i>
+            <p>お問い合わせを受け付けました。担当者よりご連絡いたします。</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-main">新都建設株式会社</span>
+        <span class="logo-sub">一級建築士事務所 monocoto</span>
+      </div>
+      <nav class="footer-nav">
+        <ul>
+          <li><a href="#about">会社案内</a></li>
+          <li><a href="#services">サービス</a></li>
+          <li><a href="#works">施工実績</a></li>
+          <li><a href="#monocoto">設計について</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-address">
+        <p>〒604-8425 京都府京都市中京区西ノ京銅駝町43-1</p>
+        <p>TEL: 075-XXX-XXXX</p>
+      </div>
+    </div>
+    <div class="footer-copy">
+      <p>&copy; 2024 新都建設株式会社 All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
